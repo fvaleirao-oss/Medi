@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rediseño: marcar asistencia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  body { margin: 0; background: #ECEFF0; color: #1F2328; font-family: Roboto, system-ui, sans-serif; }
+  header { max-width: 1400px; margin: 0 auto; padding: 32px 16px 8px; }
+  header h1 { margin: 0 0 8px; font-size: 26px; font-weight: 500; }
+  header p { margin: 0; color: #5B6566; max-width: 760px; line-height: 1.5; }
+  h2 { max-width: 1400px; margin: 32px auto 0; padding: 0 16px; font-size: 18px; font-weight: 500; color: #3A4344; }
+  .row { max-width: 1400px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap; gap: 32px; }
+  .screen { margin: 0; max-width: 100%; }
+  .screen figcaption { font-size: 14px; font-weight: 500; color: #3A4344; margin-bottom: 8px; }
+  .frame { max-width: 100%; overflow-x: auto; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .frame a:hover { filter: brightness(0.95); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rediseño: marcar asistencia</h1>
+  <p>Bocetos sin control deslizante. Los botones enlazan las pantallas entre sí para recorrer el flujo.</p>
+</header>
+<h2>Caso normal: el trabajador está en una obra</h2>
+<div class="row">
+  <figure id="antes" class="screen">
+    <figcaption>Antes (versión actual)</figcaption>
+    <div class="frame">
+<div style="width: 390px; height: 875px; overflow: hidden; background: #262A2A">
+  <img src="antes.png" alt="Pantalla actual: lista de cinco sitios con Triumph Plaza preseleccionado a 293 m, aunque Midtown está a 58 m, y un control deslizante para confirmar" style="display: block; width: 390px; height: 875px; object-fit: cover">
+</div>
+    </div>
+  </figure>
+  <figure id="pantalla-1" class="screen">
+    <figcaption>1 · En la obra (caso normal)</figcaption>
+    <div class="frame">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #262A2A; font-family: Roboto, system-ui, sans-serif; color: #1F2328; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="padding: 28px 24px 0; display: flex; align-items: center; gap: 12px; opacity: 0.35">
+    <div style="width: 32px; height: 32px; border-radius: 6px; background: #6B7876"></div>
+    <div style="font-weight: 700; font-size: 20px; color: #FFFFFF">HTEP Portal</div>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <section style="background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <p style="margin: 0; font-size: 15px; font-weight: 500; color: #5B6566">Registro de entrada · 19:38</p>
+      <button type="button" aria-label="Cerrar" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #5B6566; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #D0D5D6; border-radius: 8px">
+      <span style="font-size: 14px; color: #5B6566">Ubicación actual</span>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        <h3 style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.2; color: #1F2328">Midtown</h3>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <a href="#pantalla-2" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 8px; background: #157A6E; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px">Marcar entrada</a>
+      <a href="#pantalla-3" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; border: 1px solid #BFC6C7; color: #1F2328; text-decoration: none; font-weight: 500; font-size: 16px">No estoy en Midtown</a>
+    </div>
+  </section>
+</div>
+    </div>
+  </figure>
+  <figure id="pantalla-2" class="screen">
+    <figcaption>2 · Entrada registrada</figcaption>
+    <div class="frame">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column; padding: 48px 20px 28px">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+    <div style="width: 72px; height: 72px; border-radius: 36px; background: #E6F2F0; color: #157A6E; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </div>
+    <h3 style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.25">Entrada registrada</h3>
+    <p style="margin: 0; font-size: 16px; color: #5B6566">Midtown · 19:38</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <a href="#pantalla-1" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; border: 1px solid #BFC6C7; color: #1F2328; text-decoration: none; font-weight: 500; font-size: 16px">Me equivoqué</a>
+    <a href="#pantalla-1" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 8px; background: #157A6E; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px">Aceptar</a>
+  </div>
+</div>
+    </div>
+  </figure>
+</div>
+<h2>Excepción: seleccionar otra obra</h2>
+<div class="row">
+  <figure id="pantalla-3" class="screen">
+    <figcaption>3 · Seleccionar otra obra</figcaption>
+    <div class="frame">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #262A2A; font-family: Roboto, system-ui, sans-serif; color: #1F2328; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="height: 64px; box-sizing: border-box; padding: 20px 24px 0; display: flex; align-items: center; gap: 12px; opacity: 0.35; flex-shrink: 0">
+    <div style="width: 32px; height: 32px; border-radius: 6px; background: #6B7876"></div>
+    <div style="font-weight: 700; font-size: 20px; color: #FFFFFF">HTEP Portal</div>
+  </div>
+  <section style="flex-grow: 1; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <p style="margin: 0; font-size: 15px; font-weight: 500; color: #5B6566">Registro de entrada · 19:38</p>
+      <button type="button" aria-label="Cerrar" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #5B6566; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h3 style="margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25">¿En qué obra se encuentra?</h3>
+      <p style="margin: 0; font-size: 16px; color: #5B6566">Seleccione su obra.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <a href="#pantalla-1" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; text-decoration: none; color: #1F2328; font-size: 17px; font-weight: 500">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Midtown</span>
+      </a>
+      <a href="#pantalla-4" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; text-decoration: none; color: #1F2328; font-size: 17px; font-weight: 500">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Triumph Plaza</span>
+      </a>
+      <button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Plaza Marina II</span>
+      </button>
+      <button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Marina Plaza</span>
+      </button>
+      <button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Vista Serena</span>
+      </button>
+    </div>
+
+    <div style="display: flex; gap: 10px">
+      <button type="button" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 0 8px; border-radius: 8px; border: 1px solid #BFC6C7; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">
+        <span>Ver más obras</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <button type="button" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 8px; border-radius: 8px; border: 1px solid #BFC6C7; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Mi obra no aparece</button>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+
+    <button type="button" disabled style="height: 56px; border-radius: 8px; border: 0; background: #E9ECEC; color: #5B6566; font-family: Roboto, system-ui, sans-serif; font-weight: 500; font-size: 18px">Seleccione una obra</button>
+  </section>
+</div>
+    </div>
+  </figure>
+  <figure id="pantalla-4" class="screen">
+    <figcaption>4 · Obra lejana seleccionada</figcaption>
+    <div class="frame">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #262A2A; font-family: Roboto, system-ui, sans-serif; color: #1F2328; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="height: 64px; box-sizing: border-box; padding: 20px 24px 0; display: flex; align-items: center; gap: 12px; opacity: 0.35; flex-shrink: 0">
+    <div style="width: 32px; height: 32px; border-radius: 6px; background: #6B7876"></div>
+    <div style="font-weight: 700; font-size: 20px; color: #FFFFFF">HTEP Portal</div>
+  </div>
+  <section style="flex-grow: 1; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <p style="margin: 0; font-size: 15px; font-weight: 500; color: #5B6566">Registro de entrada · 19:38</p>
+      <button type="button" aria-label="Cerrar" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #5B6566; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h3 style="margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25">¿En qué obra se encuentra?</h3>
+      <p style="margin: 0; font-size: 16px; color: #5B6566">Seleccione su obra.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <a href="#pantalla-1" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; text-decoration: none; color: #1F2328; font-size: 17px; font-weight: 500">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Midtown</span>
+      </a>
+      <a href="#pantalla-3" aria-current="true" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 15px; border-radius: 8px; border: 2px solid #157A6E; background: #F0F7F6; text-decoration: none; color: #1F2328; font-size: 17px; font-weight: 500">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #157A6E; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <div style="width: 10px; height: 10px; border-radius: 5px; background: #157A6E"></div>
+        </div>
+        <span>Triumph Plaza</span>
+      </a>
+      <button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Plaza Marina II</span>
+      </button>
+      <button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Marina Plaza</span>
+      </button>
+      <button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #D0D5D6; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer">
+        <div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid #8A9695; flex-shrink: 0"></div>
+        <span>Vista Serena</span>
+      </button>
+    </div>
+
+    <div style="display: flex; gap: 10px">
+      <button type="button" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 0 8px; border-radius: 8px; border: 1px solid #BFC6C7; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">
+        <span>Ver más obras</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <button type="button" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 8px; border-radius: 8px; border: 1px solid #BFC6C7; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Mi obra no aparece</button>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: #FFF6E5; color: #A85300; font-size: 16px; line-height: 1.35">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 3L2 20h20L12 3z"></path><path d="M12 10v4"></path><path d="M12 17.5v.5"></path></svg>
+        <p style="margin: 0"><strong>Usted está lejos de Triumph Plaza.</strong> Su supervisor deberá aprobar esta marca.</p>
+      </div>
+      <a href="#pantalla-5" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 8px; background: #157A6E; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px">Marcar entrada en Triumph Plaza</a>
+    </div>
+  </section>
+</div>
+    </div>
+  </figure>
+  <figure id="pantalla-5" class="screen">
+    <figcaption>5 · Pendiente de aprobación</figcaption>
+    <div class="frame">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1F2328; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column; padding: 48px 20px 28px">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+    <div style="width: 72px; height: 72px; border-radius: 36px; background: #FFF6E5; color: #A85300; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+    </div>
+    <h3 style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.25">Entrada registrada</h3>
+    <p style="margin: 0; font-size: 16px; font-weight: 500; color: #A85300">Pendiente de aprobación de su supervisor.</p>
+    <p style="margin: 0; font-size: 15px; color: #5B6566">La marca se realizó fuera del área de la obra.</p>
+    <p style="margin: 8px 0 0; font-size: 16px; color: #5B6566">Triumph Plaza · 19:38</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <a href="#pantalla-3" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; border: 1px solid #BFC6C7; color: #1F2328; text-decoration: none; font-weight: 500; font-size: 16px">Me equivoqué</a>
+    <a href="#pantalla-1" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 8px; background: #157A6E; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px">Aceptar</a>
+  </div>
+</div>
+    </div>
+  </figure>
+</div>
+</body>
+</html>
